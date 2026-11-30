@@ -1,0 +1,32 @@
+{
+  "name": "ai-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,ws -c blue,green \"next dev\" \"node --watch ws-server.js\"",
+    "build": "next build",
+    "start": "concurrently -n web,ws -c blue,green \"next start\" \"node ws-server.js\"",
+    "dev:web": "next dev",
+    "dev:ws": "node --watch ws-server.js"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.33.1",
+    "@clerk/nextjs": "^7.10.10",
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^16.4.7",
+    "mongoose": "^8.9.5",
+    "next": "^15.1.6",
+    "openai": "^4.80.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
